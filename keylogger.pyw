@@ -10,14 +10,11 @@ IGNORAR = {
     keyboard.Key.caps_lock,
     keyboard.Key.cmd
 }
-
 def on_press(key):
     try:
         # se for uma tecla "normal" (letra, número, símbolo)
-
         with open("log.txt", "a", encoding="utf-8") as f:
             f.write(key.char)
-
     except AttributeError:
         with open("log.txt", "a", encoding="utf-8") as f:
             if key == keyboard.Key.space:
