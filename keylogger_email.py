@@ -26,7 +26,7 @@ def enviar_email():
         except Exception as e:
             print("Erro ao enviar", e)
 
-    log = ""
+        log = ""
 
     # Agendar o envio a cada 60 segundos
     Timer(60, enviar_email).start()
